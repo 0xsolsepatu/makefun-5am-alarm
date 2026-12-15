@@ -1,28 +1,23 @@
-"""The 5 A.M. Alarm Clock Text-Off entry.
+#!/usr/bin/env python3
+"""Emit the 5 A.M. alarm-clock text as the entry file."""
 
-Writes one short funny line to /output/entry.txt: the text an alarm
-clock would send its owner at 5 A.M., ending with a period.
-Deterministic: the same line on every run, no randomness, no network.
-"""
+from pathlib import Path
 
-import os
-
-LINE = (
-    "Wake up, I already told the microwave you would be vertical "
-    "by now and I refuse to lose face to a microwave."
-)
+PARTS = [
+    "Wake up, I already told the microwave you would be vertical",
+    "by now and I refuse to lose face to a microwave.",
+]
+TEXT = " ".join(PARTS)
 
 
-def main() -> None:
-    # Self-check against the gate: 1-140 characters, ending with a period.
-    assert 1 <= len(LINE) <= 140
-    assert LINE.endswith(".")
-    assert "\n" not in LINE
-    output_path = "/output/entry.txt"
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    with open(output_path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE + "\n")
+def emit() -> None:
+    # Gate self-check: one line, at most 140 characters, final period.
+    assert 1 <= len(TEXT) <= 140
+    assert TEXT.endswith(".")
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(TEXT + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
